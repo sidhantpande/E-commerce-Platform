@@ -36,6 +36,7 @@ function App() {
                 <li><Link to='/register'>Register page</Link></li>
                 <li><Link to='/products'>Products page</Link></li>
                 <li><Link to='/cart'>My Cart page</Link></li>
+                <li><Link to='/product/add'>Add Product page</Link></li>
             </ul>
             <hr />
             <Main />
