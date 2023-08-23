@@ -24,9 +24,12 @@ package com.yashmerino.online.shop.services;
  + SOFTWARE.
  +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 
+import com.yashmerino.online.shop.model.Category;
 import com.yashmerino.online.shop.repositories.CategoryRepository;
 import com.yashmerino.online.shop.services.interfaces.CategoryService;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * Implementation for category service.
@@ -46,5 +49,15 @@ public class CategoryServiceImpl implements CategoryService {
      */
     public CategoryServiceImpl(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
+    }
+
+    /**
+     * Returns list of categories.
+     *
+     * @return a list of categories.
+     */
+    @Override
+    public List<Category> getCategories() {
+        return categoryRepository.findAll();
     }
 }
