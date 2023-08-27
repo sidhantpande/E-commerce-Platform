@@ -22,6 +22,7 @@
  * SOFTWARE.
  */
 import { API_BASE_URL } from "../../env-config";
+import { Category } from "../components/pages/products/AddProductPage";
 
 export const getProducts = async (token: string) => {
     const response = await fetch(`${API_BASE_URL}/api/product`, {
@@ -47,11 +48,11 @@ export const addProductToCart = async (token: string, id: number, quantity: numb
     return response.json();
 }
 
-export const addProduct = async (token: string, name: string, price: number) => {
+export const addProduct = async (token: string, name: string, categories: Category[], price: number) => {
     const productDTO = {
         name,
         price,
-        categories: []
+        categories
     }
 
     const response = await fetch(`${API_BASE_URL}/api/product`, {
