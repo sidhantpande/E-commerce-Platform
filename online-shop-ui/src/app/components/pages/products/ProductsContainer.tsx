@@ -30,14 +30,11 @@ import Copyright from '../../footer/Copyright';
 import Header from '../../Header';
 import ProductCard from './ProductCard';
 import { getProducts } from '../../../api/ProductRequest';
+import Product from './Product';
 
 import { useAppSelector } from '../../../hooks';
 
-interface Product {
-  id: number,
-  name: string,
-  price: string,
-}
+
 
 const ProductsContainer = () => {
   const jwt = useAppSelector(state => state.jwt);
