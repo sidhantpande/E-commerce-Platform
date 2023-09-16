@@ -25,8 +25,8 @@ package com.yashmerino.online.shop.services.interfaces;
  +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 
 import com.yashmerino.online.shop.model.User;
-
-import java.util.Optional;
+import com.yashmerino.online.shop.model.dto.auth.UserInfoDTO;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * Interface for user service.
@@ -39,7 +39,7 @@ public interface UserService {
      * @param id is the user's id.
      * @return <code>User</code>
      */
-    public Optional<User> getById(final Long id);
+    User getById(final Long id);
 
     /**
      * Returns user by username.
@@ -47,5 +47,21 @@ public interface UserService {
      * @param username is the user's username.
      * @return <code>User</code>
      */
-    public Optional<User> getByUsername(final String username);
+    User getByUsername(final String username);
+
+    /**
+     * Get information about a user by username.
+     *
+     * @param username is the user's username.
+     * @return <code>UserInfoDTO</code>
+     */
+    UserInfoDTO getUserInfo(String username);
+
+    /**
+     * Update photo for user.
+     *
+     * @param photo    is the user's photo.
+     * @param username is the user's username.
+     */
+    void updatePhoto(String username, MultipartFile photo);
 }
