@@ -61,6 +61,12 @@ const MyProductCard = ({ objectID, name, price, categories, description }: Produ
 
         const response = await deleteProduct(jwt.token, objectID);
 
+        if (response.status) {
+            if (response.status == 401) {
+                navigate("/login");
+            }
+        }
+
         if (response.status == 200) {
             setDeleted(true);
         }
@@ -106,7 +112,7 @@ const MyProductCard = ({ objectID, name, price, categories, description }: Produ
                 </Box>
                 <Typography variant="h6" sx={{ fontWeight: 200, width: "35%", ml: "1.5%", overflow: "hidden", lineHeight: "1", textOverflow: "ellipsis" }}>{name}</Typography>
                 <Typography variant="h6" sx={{ fontWeight: 400, marginLeft: "2%" }}>{price + "€"}</Typography>
-                <IconButton color="error" data-testid="delete-icon" aria-label="delete" sx={{ zIndex: "99999999", border: "1px solid", marginLeft: "2%", width: "3.5vh", height: "3.5vh" }} onClick={(e) =>handleDeleteProduct(e)}>
+                <IconButton color="error" data-testid="delete-icon" aria-label="delete" sx={{ zIndex: "99999999", border: "1px solid", marginLeft: "2%", width: "3.5vh", height: "3.5vh" }} onClick={(e) => handleDeleteProduct(e)}>
                     <DeleteIcon />
                 </IconButton>
             </Box>
