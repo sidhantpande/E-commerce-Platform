@@ -11,6 +11,7 @@
     <modules>
         <module>online-shop-ui</module>
         <module>online-shop-server</module>
+        <module>online-shop-it</module>
     </modules>
 
     <properties>
