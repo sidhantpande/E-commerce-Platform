@@ -30,9 +30,14 @@ package com.yashmerino.ecommerce.security;
 public class SecurityConstants {
 
     /**
-     * Time after which JWT token expires.
+     * Time after which JWT token expires (15 minutes).
      */
-    public static final long JWT_EXPIRATION = 700000;
+    public static final long JWT_EXPIRATION = 900000;
+
+    /**
+     * Time after which refresh token expires (7 days).
+     */
+    public static final long REFRESH_TOKEN_EXPIRATION = 604800000;
 
     /**
      * Bearer part from the auth header.
